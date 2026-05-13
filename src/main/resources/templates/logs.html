@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction Logs</title>
+</head>
+<body>
+<h1>Transaction Logs</h1>
+
+<p><a th:href="@{/accounts}">Back to Accounts</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Created At</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="log : ${logs}">
+        <td th:text="${log.id}"></td>
+        <td th:text="${log.fromAccountId}"></td>
+        <td th:text="${log.toAccountId}"></td>
+        <td th:text="${log.amount}"></td>
+        <td th:text="${log.status}"></td>
+        <td th:text="${log.createdAt}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+

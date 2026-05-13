@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Transfer Money</title>
+</head>
+<body>
+<h1>Transfer Money</h1>
+
+<p><a th:href="@{/accounts}">Back to Accounts</a></p>
+
+<div th:if="${error}">
+    <p th:text="${error}"></p>
+</div>
+
+<form th:action="@{/transfer}" th:object="${transferRequest}" method="post">
+    <div>
+        <label for="fromAccountId">From Account:</label>
+        <select id="fromAccountId" th:field="*{fromAccountId}">
+            <option value="" disabled selected>Select account</option>
+            <option th:each="account : ${accounts}" th:value="${account.id}" th:text="${account.ownerName + ' (#' + account.id + ')'}"></option>
+        </select>
+    </div>
+    <div>
+        <label for="toAccountId">To Account:</label>
+        <select id="toAccountId" th:field="*{toAccountId}">
+            <option value="" disabled selected>Select account</option>
+            <option th:each="account : ${accounts}" th:value="${account.id}" th:text="${account.ownerName + ' (#' + account.id + ')'}"></option>
+        </select>
+    </div>
+    <div>
+        <label for="amount">Amount:</label>
+        <input id="amount" type="number" step="0.01" min="0" th:field="*{amount}" />
+    </div>
+    <div>
+        <label>
+            <input type="checkbox" name="simulateFailure" /> Simulate failure after debit
+        </label>
+    </div>
+    <div>
+        <button type="submit">Transfer</button>
+    </div>
+</form>
+</body>
+</html>
+

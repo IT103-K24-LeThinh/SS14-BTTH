@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accounts</title>
+</head>
+<body>
+<h1>Accounts</h1>
+
+<div th:if="${message}">
+    <p th:text="${message}"></p>
+</div>
+
+<p>
+    <a th:href="@{/transfer}">Transfer Money</a> |
+    <a th:href="@{/logs}">Transaction Logs</a>
+</p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Owner</th>
+        <th>Balance</th>
+        <th>Cache Demo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="account : ${accounts}">
+        <td th:text="${account.id}"></td>
+        <td th:text="${account.ownerName}"></td>
+        <td th:text="${account.balance}"></td>
+        <td>
+            <a th:href="@{/cache-demo(accountId=${account.id})}">Load Twice</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+
